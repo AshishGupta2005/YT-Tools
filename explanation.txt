@@ -1,0 +1,56 @@
+### Overview
+
+This script is designed to interact with the YouTube Data API to fetch details about a channel's videos, including their classification as either "regular" or "short" based on their duration. The details are then saved into both text and Excel files.
+
+### Required Modules
+
+1. `googleapiclient`: To interact with the YouTube Data API.
+2. `pandas`: For saving video details into Excel files.
+3. `datetime`: To handle and format dates and times.
+4. `re`: To use regular expressions for parsing video duration.
+5. `os`: For file and directory operations.
+6. `time`: To handle delays between API requests.
+
+You can install the necessary modules using pip: — "pip install google-api-python-client pandas"
+
+
+### What the Script Does
+
+1. Initial Setup: 
+   - Define `API_KEY` and `CHANNEL_ID` (placeholders that need to be replaced with actual values).
+   - Import necessary libraries and set up API service connection.
+
+2. API Service:
+   - `get_youtube_service(api_key)`: Initializes the YouTube API service using the provided API key.
+
+3. Data Extraction:
+   - `get_channel_name(service, channel_id)`: Retrieves the channel name using its ID.
+   - `get_upload_playlist_id(service, channel_id)`: Gets the playlist ID that contains all uploaded videos for the channel.
+   - `get_video_details(service, video_ids)`: Fetches details of videos from their IDs.
+
+4. Video Classification:
+   - `classify_video(video)`: Determines if a video is a "short" or "regular" based on its duration. YouTube Shorts are videos up to 60 seconds long.
+
+5. Video Fetching:
+   - `get_all_videos_from_playlist(service, playlist_id)`: Iterates through the playlist to collect video details. It classifies videos and organizes them by type (shorts and regular). 
+
+6. Data Saving:
+   - `save_to_file(video_details, directory, filename)`: Saves video details into a text file.
+   - `save_to_excel(video_details, directory)`: Saves video details into an Excel file, with separate sheets for regular videos and Shorts.
+
+7. Execution:
+   - Prompts the user for a directory name to save the files.
+   - Calls functions to retrieve and save video details.
+   - Prints a summary of the results.
+
+### How It Works
+
+1. Setup: The script initializes by setting up API keys and channel information.
+2. Data Retrieval: It retrieves the channel's upload playlist and then fetches video details using the YouTube API.
+3. Classification: Each video is checked to determine if it's a Short or a regular video based on its duration.
+4. Storage: The retrieved data is formatted and saved into both text and Excel files in the user-specified directory.
+5. Summary: Provides feedback on the number of videos saved and the channel's name.
+
+### Summary
+
+This script automates the process of collecting and organizing YouTube video data from a specific channel, classifying videos, and saving them in both text and Excel formats. It utilizes the YouTube Data API and Python libraries to streamline the workflow and manage video details efficiently.
